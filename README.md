@@ -1,6 +1,6 @@
 # WorldBox Bridge
 
-![version](https://img.shields.io/badge/version-0.1.0-blue)
+![version](https://img.shields.io/badge/version-0.2.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 [![repo](https://img.shields.io/badge/GitHub-jsabnor%2FWorldBoxBridge-181717?logo=github)](https://github.com/jsabnor/WorldBoxBridge)
 

@@ -1,7 +1,7 @@
 {
     "name": "WorldBox Bridge",
     "author": "]J0s3m4[",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "HTTP bridge for AI to control WorldBox. Exposes REST API on localhost:18888.",
     "iconPath": "icon.png",
     "Dependencies": [],

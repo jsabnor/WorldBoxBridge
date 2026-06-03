@@ -1,4 +1,4 @@
-# WorldBox Bridge - Guida all'Integrazione IA v0.1.0
+# WorldBox Bridge - Guida all'Integrazione IA v0.2.0
 
 Questa guida spiega come connettere WorldBox Bridge con diversi provider IA e assistenti di codifica per controllare WorldBox - God Simulator in modo programmatico.
 

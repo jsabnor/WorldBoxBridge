@@ -1,4 +1,4 @@
-# WorldBox Bridge - KI-Integrationsleitfaden v0.1.0
+# WorldBox Bridge - KI-Integrationsleitfaden v0.2.0
 
 Dieser Leitfaden erklärt, wie Sie WorldBox Bridge mit verschiedenen KI-Anbietern und Coding-Assistenten verbinden können, um WorldBox - God Simulator programmgesteuert zu steuern.
 

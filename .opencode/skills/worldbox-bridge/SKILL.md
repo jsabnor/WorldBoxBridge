@@ -1,7 +1,7 @@
 ---
 name: worldbox-bridge
 description: Use when the user wants to control or interact with WorldBox - God Simulator via the HTTP bridge mod. Covers spawning creatures/civilizations, modifying terrain, using god powers, controlling time, adding/removing traits, starting wars, saving/loading worlds, and querying world status. Triggers on keywords: WorldBox, worldbox, wbcli, god power, spawn creature, civilization, terrain, game time, save world, war, trait, kingdom.
-version: 0.1.0
+version: 0.2.0
 repo: https://github.com/jsabnor/WorldBoxBridge
 ---
 

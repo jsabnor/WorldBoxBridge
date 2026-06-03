@@ -74,7 +74,7 @@ C:\Program Files (x86)\Steam\steamapps\common\worldbox\worldbox_Data\StreamingAs
 **Option A — Télécharger la Release (recommandé, sans compilation) :**
 
 1. Allez sur [Releases](https://github.com/jsabnor/WorldBoxBridge/releases)
-2. Téléchargez `WorldBoxBridge_v0.1.0.zip`
+2. Téléchargez `WorldBoxBridge_v0.2.0.zip`
 3. Extrayez le zip. Il contient un dossier `WorldBoxBridge/` avec :
    - `WorldBoxBridge.dll`
    - `mod.json`

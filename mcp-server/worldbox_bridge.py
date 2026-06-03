@@ -173,7 +173,7 @@ def handle_message(msg):
                 return {"jsonrpc": "2.0", "id": msg_id, "result": {"content": [{"type": "text", "text": f"Error: {e}"}], "isError": True}}
         return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": -32601, "message": f"Unknown tool: {tool_name}"}}
     elif method == "initialize":
-        return {"jsonrpc": "2.0", "id": msg_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {}, "serverInfo": {"name": "worldbox-bridge", "version": "0.1.0"}}}
+        return {"jsonrpc": "2.0", "id": msg_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {}, "serverInfo": {"name": "worldbox-bridge", "version": "0.2.0"}}}
     return {"jsonrpc": "2.0", "id": msg_id, "result": {}}
 
 if __name__ == "__main__":

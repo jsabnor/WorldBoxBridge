@@ -1,4 +1,4 @@
-# WorldBox Bridge - AI Integration Guide v0.1.0
+# WorldBox Bridge - AI Integration Guide v0.2.0
 
 Guía para conectar WorldBox Bridge con diferentes proveedores de IA.
 
