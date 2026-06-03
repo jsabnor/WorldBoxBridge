@@ -5,7 +5,7 @@
 [![repo](https://img.shields.io/badge/GitHub-jsabnor%2FWorldBoxBridge-181717?logo=github)](https://github.com/jsabnor/WorldBoxBridge)
 
 <p align="center">
-  <img src="worldbox-bridge/icon.png" alt="WorldBox Bridge" width="128" />
+  <img src="worldbox-bridge/icon.png" alt="WorldBox Bridge" width="512" />
 </p>
 
 🔌 HTTP bridge to connect [**WorldBox - God Simulator**](https://store.steampowered.com/app/1206560/WorldBox__God_Simulator/) with external tools (CLI, AI, scripts). Exposes a full REST API on `localhost:18888` to control the game programmatically.
