@@ -1,42 +1,44 @@
 # WorldBox Bridge - DE
 
+> 🌍 Auch verfügbar auf: [EN](README_en.md) · [ES](README_es.md) · [FR](README_fr.md) · [IT](README_it.md)
+
 HTTP-Bridge zur Verbindung von **WorldBox - God Simulator** mit externen Werkzeugen (CLI, KI, Scripts). Bietet eine vollständige REST-API auf `localhost:18888` zur Steuerung des Spiels: Zivilisationen erstellen, Götterkräfte einsetzen, Gelände verändern, Zeit steuern, Eigenschaften verwalten und Kriege erklären.
 
 ---
 
 ## Inhaltsverzeichnis
 
-- [Voraussetzungen](#voraussetzungen)
-- [Installation](#installation)
+- [📋 Voraussetzungen](#voraussetzungen)
+- [📦 Installation](#installation)
   - [1. Experimentellen Modus aktivieren](#1-experimentellen-modus-aktivieren)
   - [2. NeoModLoader installieren](#2-neomodloader-installieren)
   - [3. WorldBox Bridge installieren](#3-worldbox-bridge-installieren)
   - [4. Installation überprüfen](#4-installation-überprüfen)
   - [5. Aus dem Quellcode kompilieren (Entwicklung)](#5-aus-dem-quellcode-kompilieren-entwicklung)
-- [CLI-Nutzung](#cli-nutzung)
-  - [Weltstatus](#weltstatus)
-  - [Einheiten](#einheiten)
-  - [Zivilisationen](#zivilisationen)
-  - [Eigenschaften](#eigenschaften)
-  - [Götterkräfte](#götterkräfte)
-  - [Gelände](#gelände)
-  - [Zeitsteuerung](#zeitsteuerung)
-  - [Speichern/Laden](#speichernladen)
-  - [Krieg](#krieg)
-  - [Kachel-Info](#kachel-info)
-- [REST API](#rest-api)
-- [Verfügbare Götterkräfte](#verfügbare-götterkräfte)
-- [Verfügbare Eigenschaften](#verfügbare-eigenschaften)
-- [Geländetypen](#geländetypen)
-- [Projektarchitektur](#projektarchitektur)
-- [Anfrageablauf](#anfrageablauf)
-- [Fehlerbehebung](#fehlerbehebung)
-- [Bekannte Einschränkungen](#bekannte-einschränkungen)
-- [Lizenz](#lizenz)
+- [⌨️ CLI-Nutzung](#cli-nutzung)
+  - [📊 Weltstatus](#weltstatus)
+  - [👥 Einheiten](#einheiten)
+  - [🏰 Zivilisationen](#zivilisationen)
+  - [🧬 Eigenschaften](#eigenschaften)
+  - [⚡ Götterkräfte](#götterkräfte)
+  - [🏔️ Gelände](#gelände)
+  - [⏱️ Zeitsteuerung](#zeitsteuerung)
+  - [💾 Speichern/Laden](#speichernladen)
+  - [⚔️ Krieg](#krieg)
+  - [🗺️ Kachel-Info](#kachel-info)
+- [🌐 REST API](#rest-api)
+- [⚡ Verfügbare Götterkräfte](#verfügbare-götterkräfte)
+- [🧬 Verfügbare Eigenschaften](#verfügbare-eigenschaften)
+- [🗺️ Geländetypen](#geländetypen)
+- [🏗️ Projektarchitektur](#projektarchitektur)
+- [🔄 Anfrageablauf](#anfrageablauf)
+- [🔧 Fehlerbehebung](#fehlerbehebung)
+- [⚠️ Bekannte Einschränkungen](#bekannte-einschränkungen)
+- [📄 Lizenz](#lizenz)
 
 ---
 
-## Voraussetzungen
+## 📋 Voraussetzungen
 
 | Komponente | Detail |
 |---|---|
@@ -47,7 +49,7 @@ HTTP-Bridge zur Verbindung von **WorldBox - God Simulator** mit externen Werkzeu
 
 ---
 
-## Installation
+## 📦 Installation
 
 ### 1. Experimentellen Modus aktivieren
 
@@ -118,13 +120,13 @@ Copy-Item worldbox-bridge\bin\Debug\net48\WorldBoxBridge.dll `
 
 ---
 
-## CLI-Nutzung
+## ⌨️ CLI-Nutzung
 
 ```bash
 python wbcli.py <befehl> [optionen]
 ```
 
-### Weltstatus
+### 📊 Weltstatus
 
 ```bash
 python wbcli.py status
@@ -132,7 +134,7 @@ python wbcli.py status
 
 **Antwortfelder:** Weltgröße, Jahr, Gesamteinheiten, Königreiche, Zeitskala, Pause, Bevölkerung nach Rasse.
 
-### Einheiten
+### 👥 Einheiten
 
 ```bash
 # Alle Einheiten auflisten (Limit 100)
@@ -150,7 +152,7 @@ python wbcli.py units --limit 50
 
 **Felder pro Einheit:** id, Rasse, Königreich, Position (x,y), Gesundheit, Alter, Eigenschaften.
 
-### Zivilisationen
+### 🏰 Zivilisationen
 
 ```bash
 # Zivilisation erstellen
@@ -174,7 +176,7 @@ python wbcli.py kill --race orc
 python wbcli.py kill --kingdom "Moria"
 ```
 
-### Eigenschaften
+### 🧬 Eigenschaften
 
 ```bash
 # Eigenschaft hinzufügen
@@ -185,7 +187,7 @@ python wbcli.py trait 2 genius
 python wbcli.py trait 3 slow --remove
 ```
 
-### Götterkräfte
+### ⚡ Götterkräfte
 
 ```bash
 # Katastrophen
@@ -201,7 +203,7 @@ python wbcli.py power blessing
 python wbcli.py power plague
 ```
 
-### Gelände
+### 🏔️ Gelände
 
 ```bash
 python wbcli.py terrain forest 100 100 --brush 5
@@ -211,7 +213,7 @@ python wbcli.py terrain desert 50 200
 python wbcli.py terrain lava 128 128
 ```
 
-### Zeitsteuerung
+### ⏱️ Zeitsteuerung
 
 ```bash
 python wbcli.py time pause         # Pause
@@ -223,7 +225,7 @@ python wbcli.py time sonic         # Maximal (~10x)
 python wbcli.py time 2.5           # Numerischer Wert
 ```
 
-### Speichern/Laden
+### 💾 Speichern/Laden
 
 ```bash
 # Mit Zeitstempel speichern
@@ -239,7 +241,7 @@ python wbcli.py load meine_welt
 python wbcli.py saves
 ```
 
-### Krieg
+### ⚔️ Krieg
 
 ```bash
 # Krieg zwischen Königreichen erklären
@@ -247,7 +249,7 @@ python wbcli.py war "Moria" "Horde"
 python wbcli.py war "Elvendon" "Khazar" -t war
 ```
 
-### Kachel-Info
+### 🗺️ Kachel-Info
 
 ```bash
 # Einzelne Kachel
@@ -259,7 +261,7 @@ python wbcli.py tile 100 100 -w 5 -H 5
 
 ---
 
-## REST API
+## 🌐 REST API
 
 Alle Endpunkte unter `http://localhost:18888/api/`. Antworten in JSON.
 
@@ -281,7 +283,7 @@ Alle Endpunkte unter `http://localhost:18888/api/`. Antworten in JSON.
 | `/actor/trait/remove` | POST | `{id, trait}` | Eigenschaft entfernen |
 | `/war/start` | POST | `{kingdom1, kingdom2, type?}` | Krieg erklären |
 
-### Beispiele mit curl
+### 📡 Beispiele mit curl
 
 ```bash
 # Weltstatus
@@ -315,7 +317,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Verfügbare Götterkräfte
+## ⚡ Verfügbare Götterkräfte
 
 ### Kreaturen spawnen
 `human`, `elf`, `orc`, `dwarf`, `demon`, `cold_one`, `necromancer`, `druid`, `evil_mage`, `white_mage`, `bandit`, `snowman`, `zombie`, `skeleton`, `dragon`, `UFO`, `fairy`, `greg`, `alien`, `ghost`, `crabzilla`
@@ -334,7 +336,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Verfügbare Eigenschaften
+## 🧬 Verfügbare Eigenschaften
 
 ### Physisch
 `miracle_born`, `regeneration`, `blessed`, `immortal`, `giant`, `strong`, `tough`, `fast`, `slow`, `weightless`, `hard_skin`, `crippled`, `fat`, `skinny`, `attractive`, `ugly`
@@ -353,7 +355,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Geländetypen
+## 🗺️ Geländetypen
 
 | Alias | Echter Typ | Beschreibung |
 |---|---|---|
@@ -368,7 +370,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Projektarchitektur
+## 🏗️ Projektarchitektur
 
 ```
 GenesisIA/
@@ -395,7 +397,7 @@ GenesisIA/
 
 ---
 
-## Anfrageablauf
+## 🔄 Anfrageablauf
 
 ```
 CLI / curl / KI
@@ -425,7 +427,7 @@ CivCommands.SpawnCiv() → GameAPI.SpawnUnit() → loopWithBrush()
 
 ---
 
-## Fehlerbehebung
+## 🔧 Fehlerbehebung
 
 ### Bridge antwortet nicht
 1. Stellen Sie sicher, dass der experimentelle Modus aktiviert ist
@@ -457,7 +459,7 @@ CivCommands.SpawnCiv() → GameAPI.SpawnUnit() → loopWithBrush()
 
 ---
 
-## Bekannte Einschränkungen
+## ⚠️ Bekannte Einschränkungen
 
 - Der `unitsCreated`-Zähler kann ungenau sein
 - Die `sonic`-Geschwindigkeit wird möglicherweise nicht korrekt angewendet
@@ -470,33 +472,32 @@ CivCommands.SpawnCiv() → GameAPI.SpawnUnit() → loopWithBrush()
 
 ---
 
-## KI-Integration
+## 🤖 KI-Integration
 
-WorldBox Bridge wurde entwickelt, um von KI-Modellen gesteuert zu werden. Kompatibel mit:
+WorldBox Bridge wurde entwickelt, um von KI-Modellen gesteuert zu werden. Kompatibel mit allen großen Anbietern:
 
 | Anbieter | Konfiguration | Anleitung |
 |---|---|---|
 | **OpenCode** | `.opencode/skills/worldbox-bridge/SKILL.md` | Integrierter Skill, automatisches Laden |
-| **OpenAI (Custom GPTs)** | GPT-Anweisungen + Actions-Schema | Siehe [AI_INTEGRATION.md](AI_INTEGRATION.md) |
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Benutzerdefinierte Anweisungen |
-| **Claude** | `mcp-server/worldbox_bridge.py` | MCP-Server für Claude Desktop |
-| **Cursor AI** | `.cursorrules` | Cursor-Regeldatei |
-| **Windsurf** | `.windsurfrules` | Windsurf-Regeldatei |
-| **Continue.dev** | `~/.continue/config.json` | Benutzerdefinierte Befehle |
+| **OpenAI (Custom GPTs)** | GPT-Anweisungen + Actions-Schema | [AI_INTEGRATION_de.md](AI_INTEGRATION_de.md) |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | [AI_INTEGRATION_de.md](AI_INTEGRATION_de.md) |
+| **Claude (MCP)** | `mcp-server/worldbox_bridge.py` | [AI_INTEGRATION_de.md](AI_INTEGRATION_de.md) |
+| **Cursor AI** | `.cursorrules` | [AI_INTEGRATION_de.md](AI_INTEGRATION_de.md) |
+| **Windsurf** | `.windsurfrules` | [AI_INTEGRATION_de.md](AI_INTEGRATION_de.md) |
+| **Continue.dev** | `~/.continue/config.json` | [AI_INTEGRATION_de.md](AI_INTEGRATION_de.md) |
 | **VS Code** | `.vscode/tasks.json` | Aufgabenverknüpfungen |
 
-Vollständige Anleitung: [AI_INTEGRATION.md](AI_INTEGRATION.md)
+📖 **Vollständiger KI-Integrationsleitfaden in 5 Sprachen:** EN · ES · FR · DE · IT → [AI_INTEGRATION.md](AI_INTEGRATION.md)
 
 ### Schneller KI-Prompt
-
 ```
 Du steuerst WorldBox über wbcli.py. Befehle: status, spawn, civ, kill, time, power, terrain, trait, war, save, load, units, tile.
 Karte: 256x256. Rassen: human, elf, orc, dwarf. Prüfe das Gelände vor dem Spawnen. Beschleunige die Zeit, um Königreiche zu bilden.
-API: localhost:18888. Alles ausführen mit: python wbcli.py <befehl>
+API: localhost:18888. Ausführen mit: python wbcli.py <befehl>
 ```
 
 ---
 
-## Lizenz
+## 📄 Lizenz
 
 MIT

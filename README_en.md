@@ -1,42 +1,45 @@
 # WorldBox Bridge - EN
 
+> 🌍 Also available in: [ES](README_es.md) · [FR](README_fr.md) · [DE](README_de.md) · [IT](README_it.md)
+
 HTTP bridge to connect **WorldBox - God Simulator** with external tools (CLI, AI, scripts). Exposes a full REST API on `localhost:18888` to control the game: spawn civilizations, use god powers, modify terrain, control time, manage traits, and declare wars.
 
 ---
 
 ## Table of Contents
 
-- [Requirements](#requirements)
-- [Installation](#installation)
+- [📋 Requirements](#requirements)
+- [📦 Installation](#installation)
   - [1. Enable Experimental Mode](#1-enable-experimental-mode)
   - [2. Install NeoModLoader](#2-install-neomodloader)
   - [3. Install WorldBox Bridge](#3-install-worldbox-bridge)
   - [4. Verify installation](#4-verify-installation)
   - [5. Build from source (development)](#5-build-from-source-development)
-- [CLI Usage](#cli-usage)
-  - [World status](#world-status)
-  - [Units](#units)
-  - [Civilizations](#civilizations)
-  - [Traits](#traits)
-  - [God powers](#god-powers)
-  - [Terrain](#terrain)
-  - [Time control](#time-control)
-  - [Save/Load](#saveload)
-  - [War](#war)
-  - [Tile info](#tile-info)
-- [REST API](#rest-api)
-- [Available god powers](#available-god-powers)
-- [Available traits](#available-traits)
-- [Terrain types](#terrain-types)
-- [Project architecture](#project-architecture)
-- [Request flow](#request-flow)
-- [Troubleshooting](#troubleshooting)
-- [Known limitations](#known-limitations)
-- [License](#license)
+- [⌨️ CLI Usage](#cli-usage)
+  - [📊 World Status](#world-status)
+  - [👥 Units](#units)
+  - [🏰 Civilizations](#civilizations)
+  - [🧬 Traits](#traits)
+  - [⚡ God Powers](#god-powers)
+  - [🏔️ Terrain](#terrain)
+  - [⏱️ Time Control](#time-control)
+  - [💾 Save/Load](#saveload)
+  - [⚔️ War](#war)
+  - [🗺️ Tile Info](#tile-info)
+- [🌐 REST API](#rest-api)
+- [⚡ Available God Powers](#available-god-powers)
+- [🧬 Available Traits](#available-traits)
+- [🗺️ Terrain Types](#terrain-types)
+- [🏗️ Project Architecture](#project-architecture)
+- [🔄 Request Flow](#request-flow)
+- [🔧 Troubleshooting](#troubleshooting)
+- [🤖 AI Integration](#ai-integration)
+- [⚠️ Known Limitations](#known-limitations)
+- [📄 License](#license)
 
 ---
 
-## Requirements
+## 📋 Requirements
 
 | Component | Detail |
 |---|---|
@@ -47,7 +50,7 @@ HTTP bridge to connect **WorldBox - God Simulator** with external tools (CLI, AI
 
 ---
 
-## Installation
+## 📦 Installation
 
 ### 1. Enable Experimental Mode
 
@@ -118,13 +121,13 @@ Copy-Item worldbox-bridge\bin\Debug\net48\WorldBoxBridge.dll `
 
 ---
 
-## CLI Usage
+## ⌨️ CLI Usage
 
 ```bash
 python wbcli.py <command> [options]
 ```
 
-### World status
+### 📊 World Status
 
 ```bash
 python wbcli.py status
@@ -132,7 +135,7 @@ python wbcli.py status
 
 **Response fields:** world size, year, total units, total kingdoms, time scale, paused state, population by race.
 
-### Units
+### 👥 Units
 
 ```bash
 # List all units (limit 100)
@@ -150,7 +153,7 @@ python wbcli.py units --limit 50
 
 **Response fields per unit:** id, race, kingdom, position (x,y), health, age, traits.
 
-### Civilizations
+### 🏰 Civilizations
 
 ```bash
 # Spawn a civilization
@@ -174,7 +177,7 @@ python wbcli.py kill --race orc
 python wbcli.py kill --kingdom "Moria"
 ```
 
-### Traits
+### 🧬 Traits
 
 ```bash
 # Add trait
@@ -185,7 +188,7 @@ python wbcli.py trait 2 genius
 python wbcli.py trait 3 slow --remove
 ```
 
-### God powers
+### ⚡ God Powers
 
 ```bash
 # Disasters
@@ -201,7 +204,7 @@ python wbcli.py power blessing
 python wbcli.py power plague
 ```
 
-### Terrain
+### 🏔️ Terrain
 
 ```bash
 python wbcli.py terrain forest 100 100 --brush 5
@@ -211,7 +214,7 @@ python wbcli.py terrain desert 50 200
 python wbcli.py terrain lava 128 128
 ```
 
-### Time control
+### ⏱️ Time Control
 
 ```bash
 python wbcli.py time pause         # Pause
@@ -223,7 +226,7 @@ python wbcli.py time sonic         # max
 python wbcli.py time 2.5           # numeric
 ```
 
-### Save/Load
+### 💾 Save/Load
 
 ```bash
 # Save with timestamp
@@ -239,7 +242,7 @@ python wbcli.py load my_world
 python wbcli.py saves
 ```
 
-### War
+### ⚔️ War
 
 ```bash
 # Start war between kingdoms
@@ -247,7 +250,7 @@ python wbcli.py war "Moria" "Horde"
 python wbcli.py war "Elvendon" "Khazar" -t war
 ```
 
-### Tile info
+### 🗺️ Tile Info
 
 ```bash
 # Single tile
@@ -259,7 +262,7 @@ python wbcli.py tile 100 100 -w 5 -H 5
 
 ---
 
-## REST API
+## 🌐 REST API
 
 All endpoints at `http://localhost:18888/api/`. Responses in JSON.
 
@@ -281,7 +284,7 @@ All endpoints at `http://localhost:18888/api/`. Responses in JSON.
 | `/actor/trait/remove` | POST | `{id, trait}` | Remove trait |
 | `/war/start` | POST | `{kingdom1, kingdom2, type?}` | Declare war |
 
-### cURL examples
+### 📡 cURL Examples
 
 ```bash
 # Check world status
@@ -315,7 +318,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Available god powers
+## ⚡ Available God Powers
 
 ### Creature spawn
 `human`, `elf`, `orc`, `dwarf`, `demon`, `cold_one`, `necromancer`, `druid`, `evil_mage`, `white_mage`, `bandit`, `snowman`, `zombie`, `skeleton`, `dragon`, `UFO`, `fairy`, `greg`, `alien`, `ghost`, `crabzilla`
@@ -334,7 +337,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Available traits
+## 🧬 Available Traits
 
 ### Physical
 `miracle_born`, `regeneration`, `blessed`, `immortal`, `giant`, `strong`, `tough`, `fast`, `slow`, `weightless`, `hard_skin`, `crippled`, `fat`, `skinny`, `attractive`, `ugly`
@@ -353,7 +356,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Terrain types
+## 🗺️ Terrain Types
 
 | Alias | Real type | Description |
 |---|---|---|
@@ -368,7 +371,7 @@ curl -X POST http://localhost:18888/api/world/save \
 
 ---
 
-## Project architecture
+## 🏗️ Project Architecture
 
 ```
 GenesisIA/
@@ -395,7 +398,7 @@ GenesisIA/
 
 ---
 
-## Request flow
+## 🔄 Request Flow
 
 ```
 CLI / curl / AI
@@ -425,7 +428,7 @@ CivCommands.SpawnCiv() → GameAPI.SpawnUnit() → loopWithBrush()
 
 ---
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 ### Bridge is not responding
 1. Ensure experimental mode is ON
@@ -457,7 +460,33 @@ CivCommands.SpawnCiv() → GameAPI.SpawnUnit() → loopWithBrush()
 
 ---
 
-## Known limitations
+## 🤖 AI Integration
+
+WorldBox Bridge is designed to be controlled by AI models. Works with all major providers:
+
+| Provider | Setup | Guide |
+|---|---|---|
+| **OpenCode** | `.opencode/skills/worldbox-bridge/SKILL.md` | Built-in skill, auto-loads |
+| **OpenAI (Custom GPTs)** | GPT instructions + Actions schema | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
+| **Claude (MCP)** | `mcp-server/worldbox_bridge.py` | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
+| **Cursor AI** | `.cursorrules` | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
+| **Windsurf** | `.windsurfrules` | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
+| **Continue.dev** | `~/.continue/config.json` | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
+| **VS Code** | `.vscode/tasks.json` | Task shortcuts |
+
+📖 **Complete AI integration guide available in 5 languages:** EN · ES · FR · DE · IT → [AI_INTEGRATION.md](AI_INTEGRATION.md)
+
+### Quick AI System Prompt
+```
+You control WorldBox via wbcli.py. Commands: status, spawn, civ, kill, time, power, terrain, trait, war, save, load, units, tile.
+Map: 256x256. Races: human, elf, orc, dwarf. Check terrain before spawning. Speed up time to form kingdoms.
+API: localhost:18888. Execute: python wbcli.py <command>
+```
+
+---
+
+## ⚠️ Known Limitations
 
 - `unitsCreated` counter may be inaccurate
 - `sonic` speed may not apply correctly
@@ -470,33 +499,6 @@ CivCommands.SpawnCiv() → GameAPI.SpawnUnit() → loopWithBrush()
 
 ---
 
-## AI Integration
-
-WorldBox Bridge is designed to be controlled by AI models. It works with:
-
-| Provider | Setup | Guide |
-|---|---|---|
-| **OpenCode** | `.opencode/skills/worldbox-bridge/SKILL.md` | Built-in skill, auto-loads |
-| **OpenAI (Custom GPTs)** | GPT instructions + Actions schema | See [AI_INTEGRATION.md](AI_INTEGRATION.md) |
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Copilot custom instructions |
-| **Claude** | `mcp-server/worldbox_bridge.py` | MCP server for Claude Desktop |
-| **Cursor AI** | `.cursorrules` | Cursor rules file |
-| **Windsurf** | `.windsurfrules` | Windsurf rules file |
-| **Continue.dev** | `~/.continue/config.json` | Custom commands |
-| **VS Code** | `.vscode/tasks.json` | Task shortcuts |
-
-Full guide: [AI_INTEGRATION.md](AI_INTEGRATION.md)
-
-### Quick AI Prompt
-
-```
-You control WorldBox via wbcli.py. Commands: status, spawn, civ, kill, time, power, terrain, trait, war, save, load, units, tile.
-Map: 256x256. Races: human, elf, orc, dwarf. Check terrain before spawning. Speed up time to form kingdoms.
-API: localhost:18888. Execute all commands with: python wbcli.py <command>
-```
-
----
-
-## License
+## 📄 License
 
 MIT
