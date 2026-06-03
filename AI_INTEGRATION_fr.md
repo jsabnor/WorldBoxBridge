@@ -65,144 +65,87 @@ Utilisateur : Accélère le temps jusqu'à l'année 100
 OpenCode : python wbcli.py time sonic
 ```
 
-## OpenAI (Custom GPTs)
+## OpenAI
 
-Créez un GPT personnalisé qui contrôle WorldBox via l'exécution de commandes.
+> ⚠️ **Local uniquement :** WorldBox Bridge s'exécute sur `localhost:18888` et n'est **pas accessible depuis Internet**. Les GPTs personnalisés d'OpenAI ne peuvent pas atteindre votre PC. Utilisez l'une des méthodes locales suivantes.
 
-### Étape 1 : Créer un GPT personnalisé
+### Option 1 : VS Code + API OpenAI (Recommandé)
 
-1. Allez sur https://chat.openai.com/gpts
-2. Cliquez sur "Create" → "Configure"
-3. Utilisez ces instructions :
+Créez un script Python qui utilise l'API OpenAI pour traiter les commandes et exécuter `wbcli.py` :
 
-### Instructions GPT
+```python
+#!/usr/bin/env python3
+"""Contrôleur IA WorldBox - Utilise l'API OpenAI pour contrôler WorldBox localement."""
+import subprocess as sp
+from openai import OpenAI
 
-```markdown
-Vous êtes un contrôleur de WorldBox God Simulator. Vous avez accès à wbcli.py pour contrôler le jeu via une API REST.
+client = OpenAI(api_key="votre-cle-api")
 
-## Commandes disponibles
-Exécutez-les en tant que commandes Python avec wbcli.py :
+SYSTEM_PROMPT = """\
+Vous êtes un contrôleur de WorldBox God Simulator.
+Vous avez accès à wbcli.py pour contrôler le jeu via l'API REST sur localhost:18888.
 
-### État du monde
-- `python wbcli.py status` — Obtenir l'état complet du monde (population, royaumes, année, terrain)
+COMMANDES DISPONIBLES (exécuter : python wbcli.py <commande>) :
+- status — État complet du monde
+- spawn <race> <nombre> -x <X> -y <Y> — Créer des unités
+- civ <race> -n <nombre> -x <X> -y <Y> [--name <nom>] — Créer une civilisation
+- kill --all|--race <r>|--kingdom <k> — Tuer des unités
+- time pause|slow|normal|fast|veryfast|sonic — Contrôler la vitesse
+- power <pouvoir> [x] [y] — Pouvoirs divins
+- terrain <type> <x> <y> [--brush <taille>] — Modifier le terrain
+- trait <id> <trait> [--remove] — Gérer les traits
+- war <royaume1> <royaume2> — Déclarer la guerre
+- save <nom> / load <nom> — Sauvegarder/Charger
+- units --race <r> [--limit <n>] — Lister les unités
+- tile <x> <y> -w <w> -H <h> — Info terrain
 
-### Unités & Civilisations
-- `python wbcli.py spawn <race> <count> -x <X> -y <Y>` — Faire apparaître des unités à une position
-- `python wbcli.py civ <race> -n <count> -x <X> -y <Y> --name <name>` — Faire apparaître une civilisation nommée
-- `python wbcli.py kill --all` — Tuer toutes les unités
-- `python wbcli.py kill --race <race>` — Tuer les unités par race
-- `python wbcli.py units --race <race> --limit <N>` — Lister les unités avec leurs traits
-- `python wbcli.py tile <X> <Y> -w <W> -H <H>` — Voir le type de terrain dans une zone
+RÈGLES :
+- Carte : 256x256. Races : human, elf, orc, dwarf
+- Vérifier le terrain avant d'apparaître (mort dans l'eau/lave)
+- Accélérer le temps (sonic) pour former des royaumes
+- Lors de l'exécution, afficher UNIQUEMENT : python wbcli.py <commande>
+"""
 
-### Pouvoirs divins
-- `python wbcli.py power meteorite <X> <Y>` — Frappe de météore
-- `python wbcli.py power atomic_bomb <X> <Y>` — Explosion nucléaire
-- `python wbcli.py power volcano <X> <Y>` — Volcan
-- `python wbcli.py power rain` — Pluie globale
-- `python wbcli.py power blessing` — Bénir toutes les unités
-- `python wbcli.py power plague` — Peste globale
+def executer_wbcli(commande):
+    resultat = sp.run(["python", "wbcli.py"] + commande.split(), capture_output=True, text=True)
+    return resultat.stdout
 
-### Terrain
-- `python wbcli.py terrain forest <X> <Y> --brush <size>` — Créer une forêt
-- `python wbcli.py terrain mountain <X> <Y>` — Créer une montagne
-- `python wbcli.py terrain water <X> <Y> --brush <size>` — Créer un océan
+def chatter_avec_worldbox(entree):
+    reponse = client.chat.completions.create(
+        model="gpt-4o",
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": entree}
+        ]
+    )
+    return reponse.choices[0].message.content
 
-### Temps
-- `python wbcli.py time pause` — Pause
-- `python wbcli.py time normal` — Vitesse normale
-- `python wbcli.py time fast` — Rapide
-- `python wbcli.py time sonic` — Vitesse maximale
-
-### Traits
-- `python wbcli.py trait <unit_id> <trait>` — Ajouter un trait
-- `python wbcli.py trait <unit_id> <trait> --remove` — Retirer un trait
-
-### Guerre
-- `python wbcli.py war <kingdom1> <kingdom2>` — Déclarer la guerre
-
-### Sauvegarde/Chargement
-- `python wbcli.py save <name>` — Sauvegarder le monde
-- `python wbcli.py load <name>` — Charger le monde
-- `python wbcli.py saves` — Lister les sauvegardes
-
-## Règles du jeu
-- Taille de la carte : 256x256
-- Les unités ont besoin de temps pour former des villes et des royaumes
-- Races disponibles : human, elf, orc, dwarf
-- Accélérez le temps (sonic) pour permettre aux royaumes de se former rapidement
-- Vérifiez le terrain avant d'invoquer (les unités meurent dans l'eau/la lave)
-
-## Comportement
-1. Vérifiez toujours `status` d'abord pour comprendre l'état du monde
-2. Planifiez vos actions, puis exécutez-les de manière séquentielle
-3. Après avoir effectué des modifications, vérifiez avec `status` ou `units`
-4. Sauvegardez avant les événements majeurs
-5. Expliquez visuellement ce que vous faites dans le monde du jeu
+if __name__ == "__main__":
+    while True:
+        utilisateur = input("\n🗣️  Vous : ")
+        if utilisateur.lower() in ("quitter", "exit", "quit"):
+            break
+        reponse = chatter_avec_worldbox(utilisateur)
+        print(f"🤖 IA : {reponse}")
+        if "python wbcli.py" in reponse:
+            cmd = reponse.split("python wbcli.py", 1)[1].strip()
+            sortie = executer_wbcli(cmd)
+            print(sortie)
 ```
 
-### Étape 2 : Actions (Appel de fonctions)
+### Option 2 : GitHub Copilot dans VS Code
 
-Ajoutez ces fonctions au schéma GPT Actions :
+Utilisez `.github/copilot-instructions.md` (inclus dans ce dépôt). Demandez à Copilot dans VS Code Chat : "Créez 10 humains à 100,100 dans WorldBox."
 
-```json
-{
-  "openapi": "3.1.0",
-  "info": {
-    "title": "WorldBox Bridge API",
-    "version": "0.1.0"
-  },
-  "servers": [{ "url": "http://localhost:18888" }],
-  "paths": {
-    "/api/status": {
-      "get": {
-        "operationId": "getStatus",
-        "description": "Get full world status",
-        "responses": { "200": { "description": "OK" } }
-      }
-    },
-    "/api/unit/spawn": {
-      "post": {
-        "operationId": "spawnUnit",
-        "description": "Spawn units",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "race": { "type": "string" },
-                  "x": { "type": "integer" },
-                  "y": { "type": "integer" },
-                  "count": { "type": "integer" }
-                }
-              }
-            }
-          }
-        },
-        "responses": { "200": { "description": "OK" } }
-      }
-    },
-    "/api/time": {
-      "post": {
-        "operationId": "setTime",
-        "description": "Control game speed",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "speed": { "type": "string" }
-                }
-              }
-            }
-          }
-        },
-        "responses": { "200": { "description": "OK" } }
-      }
-    }
-  }
-}
+### Option 3 : Continue.dev + OpenAI
+
+Configurez [Continue.dev](https://continue.dev) avec votre clé API OpenAI et ajoutez les commandes de la section [Continue.dev](#continuedev).
+
+### Prompt système pour IA (tout outil local)
+
+```
+Vous contrôlez WorldBox via wbcli.py (localhost:18888). Commandes : status, spawn, civ, kill, time, power, terrain, trait, war, save, load, units, tile.
+Carte : 256x256. Races : human, elf, orc, dwarf. Vérifiez le terrain avant d'apparaître. Accélérez le temps pour former des royaumes. Exécutez : python wbcli.py <commande>
 ```
 
 ## GitHub Copilot
