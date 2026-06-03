@@ -1,0 +1,22 @@
+# Build output
+worldbox-bridge/bin/
+worldbox-bridge/obj/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+*.sln
+*.DotSettings
