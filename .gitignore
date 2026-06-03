@@ -4,7 +4,6 @@ worldbox-bridge/obj/
 
 # IDE
 .vs/
-.vscode/
 *.user
 *.suo
 

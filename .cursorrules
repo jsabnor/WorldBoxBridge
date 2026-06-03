@@ -1,0 +1,37 @@
+## WorldBox Bridge
+
+You can control WorldBox via `wbcli.py`. Always prefix commands with `python` and run from the project root.
+
+### Core Commands
+| Command | Description |
+|---|---|
+| `status` | World state (population, kingdoms, year) |
+| `spawn <race> <count> -x <x> -y <y>` | Spawn units |
+| `civ <race> -n <count> -x <x> -y <y> [--name <n>]` | Create civilization |
+| `kill --all \| --race <r> \| --kingdom <k>` | Kill units |
+| `time <speed>` | pause/slow/normal/fast/veryfast/sonic |
+| `power <power> [x] [y]` | God powers |
+| `terrain <type> <x> <y> [--brush <s>]` | Modify terrain |
+| `trait <id> <trait> [--remove]` | Manage traits |
+| `war <kingdom1> <kingdom2>` | Declare war |
+| `save <name>` / `load <name>` | Save/Load |
+| `units [--race <r>] [--kingdom <k>] [--limit <n>]` | List units |
+| `tile <x> <y> [-w <w> -H <h>]` | Terrain info |
+
+### Key Info
+- Map: 256x256
+- Races: human, elf, orc, dwarf
+- Terrain: forest, mountain, water, desert, plains, snow, lava
+- Spawned units get `miracle_born` trait
+- Always check terrain before spawning (units die in water/lava)
+- Kingdoms take time to form after spawning civilizations
+- API at localhost:18888, CLI at wbcli.py
+
+### Example Interactions
+- "Check WorldBox status" → `python wbcli.py status`
+- "Spawn 10 humans at 100,100" → `python wbcli.py spawn human 10 -x 100 -y 100`
+- "Speed up the game" → `python wbcli.py time sonic`
+- "Create elf civilization" → `python wbcli.py civ elf -n 5 -x 180 -y 60`
+- "Drop meteor at center" → `python wbcli.py power meteorite 128 128`
+- "Declare war Moria vs Horde" → `python wbcli.py war "Moria" "Horde"`
+- "Make unit 5 immortal" → `python wbcli.py trait 5 immortal`

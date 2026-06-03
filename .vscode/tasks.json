@@ -1,0 +1,84 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "WB: Status",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "status"],
+      "group": "none",
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "WB: Units (All)",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "units", "--limit", "20"],
+      "group": "none",
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "WB: Time Sonic",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "time", "sonic"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Time Fast",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "time", "fast"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Time Normal",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "time", "normal"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Time Pause",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "time", "pause"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Save",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "save"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Kill All",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "kill", "--all"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Meteorite Center",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "power", "meteorite", "128", "128"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Spawn Humans (100,100)",
+      "type": "shell",
+      "command": "python",
+      "args": ["wbcli.py", "spawn", "human", "5", "-x", "100", "-y", "100"],
+      "group": "none"
+    },
+    {
+      "label": "WB: Spawn 4 Kingdoms",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/spawn_all.ps1"],
+      "group": "none"
+    }
+  ]
+}

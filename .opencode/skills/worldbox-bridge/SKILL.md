@@ -1,12 +1,16 @@
 ---
 name: worldbox-bridge
 description: Use when the user wants to control or interact with WorldBox - God Simulator via the HTTP bridge mod. Covers spawning creatures/civilizations, modifying terrain, using god powers, controlling time, adding/removing traits, starting wars, saving/loading worlds, and querying world status. Triggers on keywords: WorldBox, worldbox, wbcli, god power, spawn creature, civilization, terrain, game time, save world, war, trait, kingdom.
+version: 0.1.0
+repo: https://github.com/jsabnor/WorldBoxBridge
 ---
 
-# WorldBox Bridge - Control Total del Juego
+# WorldBox Bridge v0.1.0 - Control Total del Juego
 
-Controla WorldBox - God Simulator desde OpenCode mediante `wbcli.py`.
+Controla WorldBox - God Simulator desde cualquier herramienta externa (CLI, IA, scripts) mediante `wbcli.py`.
+
 El puente expone una API REST en `http://localhost:18888` dentro del juego.
+Documentación multilingüe y guía de integración con IA: https://github.com/jsabnor/WorldBoxBridge
 
 ## Requisito previo
 

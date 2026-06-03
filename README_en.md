@@ -459,6 +459,33 @@ CivCommands.SpawnCiv() → GameAPI.SpawnUnit() → loopWithBrush()
 
 ---
 
+## AI Integration
+
+WorldBox Bridge is designed to be controlled by AI models. It works with:
+
+| Provider | Setup | Guide |
+|---|---|---|
+| **OpenCode** | `.opencode/skills/worldbox-bridge/SKILL.md` | Built-in skill, auto-loads |
+| **OpenAI (Custom GPTs)** | GPT instructions + Actions schema | See [AI_INTEGRATION.md](AI_INTEGRATION.md) |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | Copilot custom instructions |
+| **Claude** | `mcp-server/worldbox_bridge.py` | MCP server for Claude Desktop |
+| **Cursor AI** | `.cursorrules` | Cursor rules file |
+| **Windsurf** | `.windsurfrules` | Windsurf rules file |
+| **Continue.dev** | `~/.continue/config.json` | Custom commands |
+| **VS Code** | `.vscode/tasks.json` | Task shortcuts |
+
+Full guide: [AI_INTEGRATION.md](AI_INTEGRATION.md)
+
+### Quick AI Prompt
+
+```
+You control WorldBox via wbcli.py. Commands: status, spawn, civ, kill, time, power, terrain, trait, war, save, load, units, tile.
+Map: 256x256. Races: human, elf, orc, dwarf. Check terrain before spawning. Speed up time to form kingdoms.
+API: localhost:18888. Execute all commands with: python wbcli.py <command>
+```
+
+---
+
 ## License
 
 MIT
