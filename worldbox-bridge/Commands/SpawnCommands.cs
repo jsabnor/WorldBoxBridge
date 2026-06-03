@@ -71,5 +71,29 @@ namespace WorldBoxBridge.Commands
 
             return new { success = true, killed };
         }
+
+        public static object Move(JObject args)
+        {
+            if (args == null)
+                throw new ArgumentException("Missing arguments. Required: id, x, y");
+
+            var unitId = args["id"]?.Value<long>() ?? 0;
+            var x = args["x"]?.Value<int>() ?? 0;
+            var y = args["y"]?.Value<int>() ?? 0;
+
+            if (unitId == 0)
+                throw new ArgumentException("Required: id (unit id), x, y");
+
+            if (!GameAPI.IsWorldLoaded())
+                throw new InvalidOperationException("No world loaded");
+
+            var actor = GameAPI.FindActorById(unitId);
+            if (actor == null)
+                throw new InvalidOperationException($"Unit with id {unitId} not found");
+
+            GameAPI.MoveUnit(actor, x, y);
+
+            return new { success = true, unitId, x, y };
+        }
     }
 }

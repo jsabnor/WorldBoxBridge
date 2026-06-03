@@ -238,6 +238,63 @@ def cmd_war(args):
         print(f"War started: {args.kingdom1} vs {args.kingdom2}")
 
 
+def cmd_move(args):
+    result = api("unit/move", method="POST", data={
+        "id": args.id,
+        "x": args.x,
+        "y": args.y,
+    })
+    if result.get("error"):
+        print(f"Error: {result['error']}")
+    else:
+        print(f"Unit {args.id} moved to ({args.x}, {args.y}): {result.get('success', False)}")
+
+
+def cmd_detail(args):
+    result = api("unit/detail", data={"id": args.id})
+    if result.get("error"):
+        print(f"Error: {result['error']}")
+        return
+    print("=" * 50)
+    print("  UNIT DETAIL")
+    print("=" * 50)
+    for key, val in result.items():
+        if key == "traits":
+            print(f"  Traits: {', '.join(val) if val else 'none'}")
+        else:
+            print(f"  {key}: {val}")
+    print("=" * 50)
+
+
+def cmd_cities(args):
+    result = api("city/list")
+    if result.get("error"):
+        print(f"Error: {result['error']}")
+        return
+    cities = result.get("cities", [])
+    if not cities:
+        print("No cities found")
+        return
+    print(f"Cities ({result.get('total', 0)}):")
+    for c in cities:
+        print(f"  {c.get('name', '?')} | Kingdom: {c.get('kingdom', '?')} | "
+              f"({c['x']}, {c['y']}) | Pop: {c.get('population', 0)}")
+
+
+def cmd_wars(args):
+    result = api("war/list")
+    if result.get("error"):
+        print(f"Error: {result['error']}")
+        return
+    wars = result.get("wars", [])
+    if not wars:
+        print("No active wars")
+        return
+    print(f"Active wars ({result.get('total', 0)}):")
+    for w in wars:
+        print(f"  {w.get('kingdom1', '?')} ⚔️ {w.get('kingdom2', '?')}")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="WorldBox Bridge CLI - Control WorldBox from the command line",
@@ -322,6 +379,22 @@ def main():
     sp_war.add_argument("kingdom2", help="Second kingdom name")
     sp_war.add_argument("-t", "--type", default=None, help="War type (default: war)")
     sp_war.set_defaults(func=cmd_war)
+
+    sp_move = subparsers.add_parser("move", help="Move a unit to a position")
+    sp_move.add_argument("id", type=int, help="Unit ID")
+    sp_move.add_argument("x", type=int, help="X coordinate")
+    sp_move.add_argument("y", type=int, help="Y coordinate")
+    sp_move.set_defaults(func=cmd_move)
+
+    sp_detail = subparsers.add_parser("detail", help="Show detailed unit info")
+    sp_detail.add_argument("id", type=int, help="Unit ID")
+    sp_detail.set_defaults(func=cmd_detail)
+
+    sp_cities = subparsers.add_parser("cities", help="List cities/villages")
+    sp_cities.set_defaults(func=cmd_cities)
+
+    sp_wars_list = subparsers.add_parser("warlist", help="List active wars")
+    sp_wars_list.set_defaults(func=cmd_wars)
 
     args = parser.parse_args()
     if args.command is None:

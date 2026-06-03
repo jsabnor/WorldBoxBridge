@@ -171,6 +171,18 @@ namespace WorldBoxBridge
                     case "war/start":
                         return MainThreadInvoker.Invoke(() => WarCommands.StartWar(body as JObject));
 
+                    case "unit/move":
+                        return MainThreadInvoker.Invoke(() => SpawnCommands.Move(body as JObject));
+
+                    case "unit/detail":
+                        return MainThreadInvoker.Invoke(() => WorldCommands.GetUnitDetail(body as JObject));
+
+                    case "city/list":
+                        return MainThreadInvoker.Invoke(() => WorldCommands.GetCities());
+
+                    case "war/list":
+                        return MainThreadInvoker.Invoke(() => WorldCommands.GetWars());
+
                     default:
                         throw new Exception($"Unknown endpoint: {endpoint}");
                 }

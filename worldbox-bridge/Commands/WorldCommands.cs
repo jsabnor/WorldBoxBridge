@@ -154,5 +154,42 @@ namespace WorldBoxBridge.Commands
 
             return new { total = count, units = result };
         }
+
+        public static object GetUnitDetail(JObject args)
+        {
+            if (args == null)
+                throw new ArgumentException("Missing argument: id");
+
+            var unitId = args["id"]?.Value<long>() ?? 0;
+            if (unitId == 0)
+                throw new ArgumentException("Required: id (unit id)");
+
+            if (!GameAPI.IsWorldLoaded())
+                throw new InvalidOperationException("No world loaded");
+
+            var detail = GameAPI.GetUnitDetailById(unitId);
+            if (detail == null)
+                throw new InvalidOperationException($"Unit with id {unitId} not found");
+
+            return detail;
+        }
+
+        public static object GetCities()
+        {
+            if (!GameAPI.IsWorldLoaded())
+                throw new InvalidOperationException("No world loaded");
+
+            var cities = GameAPI.GetCitiesList();
+            return new { total = cities.Count, cities };
+        }
+
+        public static object GetWars()
+        {
+            if (!GameAPI.IsWorldLoaded())
+                throw new InvalidOperationException("No world loaded");
+
+            var wars = GameAPI.GetWarsList();
+            return new { total = wars.Count, wars };
+        }
     }
 }
