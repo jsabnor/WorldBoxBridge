@@ -67,11 +67,22 @@ C:\Program Files (x86)\Steam\steamapps\common\worldbox\worldbox_Data\StreamingAs
 
 ### 3. Install WorldBox Bridge
 
-Copy the `WorldBoxBridge/` folder (containing `WorldBoxBridge.dll`, `mod.json`, `icon.png`) to:
+**Option A — Download Release (recommended, no compilation):**
 
-```
-C:\Program Files (x86)\Steam\steamapps\common\worldbox\worldbox_Data\StreamingAssets\mods\
-```
+1. Go to [Releases](https://github.com/jsabnor/WorldBoxBridge/releases)
+2. Download `WorldBoxBridge_v0.1.0.zip`
+3. Extract the zip. It contains a `WorldBoxBridge/` folder with:
+   - `WorldBoxBridge.dll`
+   - `mod.json`
+   - `icon.png`
+4. Copy the `WorldBoxBridge/` folder to:
+   ```
+   C:\Program Files (x86)\Steam\steamapps\common\worldbox\worldbox_Data\StreamingAssets\mods\
+   ```
+
+**Option B — Build from source (developers):**
+
+See [Build from source](#5-build-from-source-development) below.
 
 The final structure should be:
 
