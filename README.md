@@ -49,14 +49,6 @@ python wbcli.py terrain forest 100 100 --brush 3
 
 Works with all major AI providers:
 
-| Provider | Guide |
-|---|---|
-| **OpenCode** | Built-in skill |
-| **OpenAI** (Custom GPTs) | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
-| **GitHub Copilot** | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
-| **Claude** (MCP) | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
-| **Cursor AI / Windsurf** | [AI_INTEGRATION_en.md](AI_INTEGRATION_en.md) |
-
 📖 Full AI guide in 5 languages: [AI_INTEGRATION.md](AI_INTEGRATION.md)
 
 ---
